@@ -4,7 +4,7 @@ from sqlalchemy import select, func, and_, desc
 from typing import List, Optional, Dict, Any, Union
 from pydantic import BaseModel, Field
 import logging
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 import pandas as pd
 
 from ...core.database import get_db
@@ -68,9 +68,9 @@ async def get_dashboard_metrics(
     try:
         # Set default date range if not provided
         if not date_from:
-            date_from = datetime.utcnow() - timedelta(days=30)
+            date_from = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=30)
         if not date_to:
-            date_to = datetime.utcnow()
+            date_to = datetime.now(UTC).replace(tzinfo=None)
         
         # Get user metrics
         total_users = await db.execute(select(func.count(User.id)))
@@ -189,7 +189,7 @@ async def get_sentiment_trends(
     """
     try:
         # Calculate date range based on period
-        end_date = datetime.utcnow()
+        end_date = datetime.now(UTC).replace(tzinfo=None)
         if period == "1d":
             start_date = end_date - timedelta(days=1)
         elif period == "7d":
@@ -478,9 +478,9 @@ async def get_revenue_analytics(
     try:
         # Set default date range if not provided
         if not date_from:
-            date_from = datetime.utcnow() - timedelta(days=30)
+            date_from = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=30)
         if not date_to:
-            date_to = datetime.utcnow()
+            date_to = datetime.now(UTC).replace(tzinfo=None)
         
         # Get total revenue
         revenue_query = select(func.sum(Bet.stake)).where(
@@ -611,7 +611,7 @@ async def get_performance_summary(
     """
     try:
         # Calculate date range
-        end_date = datetime.utcnow()
+        end_date = datetime.now(UTC).replace(tzinfo=None)
         if period == "1d":
             start_date = end_date - timedelta(days=1)
         elif period == "7d":

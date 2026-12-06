@@ -6,7 +6,7 @@ This is the most minimal version possible to get the server running.
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from datetime import datetime
+from datetime import UTC, datetime
 
 # Create FastAPI application
 app = FastAPI(
@@ -32,7 +32,7 @@ async def health_check():
     """Health check endpoint"""
     return {
         "status": "healthy",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         "service": "GameEdge Intelligence API",
         "version": "1.0.0"
     }

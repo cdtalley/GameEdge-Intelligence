@@ -9,7 +9,7 @@ from sklearn.pipeline import Pipeline
 import torch
 import json
 import os
-from datetime import datetime
+from datetime import UTC, datetime
 
 from ..core.config import settings
 
@@ -214,7 +214,7 @@ class SentimentAnalyzer:
                 "user_id": user_id,
                 "text": text,
                 "processed_text": processed_text,
-                "timestamp": datetime.utcnow().isoformat(),
+                "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
                 "model_info": self.model_info.get(result["model_used"], {})
             })
             
@@ -335,7 +335,7 @@ class SentimentAnalyzer:
             "confidence_score": 0.0,
             "error": error_message,
             "aspects": {},
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     
     def get_model_status(self) -> Dict[str, Any]:

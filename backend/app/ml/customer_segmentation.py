@@ -9,7 +9,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import silhouette_score, calinski_harabasz_score
 import joblib
 import os
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from ..core.config import settings
 from ..models import User, Bet, Interaction, Segment, UserSegment
@@ -85,7 +85,7 @@ class CustomerSegmentationEngine:
             DataFrame with RFM scores
         """
         if reference_date is None:
-            reference_date = datetime.utcnow()
+            reference_date = datetime.now(UTC).replace(tzinfo=None)
         
         try:
             # Calculate Recency (days since last activity)

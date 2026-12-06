@@ -7,7 +7,7 @@ This version can run successfully without complex environment configuration.
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from datetime import datetime
+from datetime import UTC, datetime
 import logging
 
 # Configure logging
@@ -67,7 +67,7 @@ async def health_check():
     """Health check endpoint for monitoring and load balancers"""
     return {
         "status": "healthy",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         "service": "GameEdge Intelligence API",
         "version": "1.0.0"
     }
@@ -98,7 +98,7 @@ async def get_dashboard_data():
         return {
             "success": True,
             "data": MOCK_DASHBOARD_DATA,
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     except Exception as e:
         logger.error(f"Error getting dashboard data: {e}")
@@ -131,7 +131,7 @@ async def analyze_sentiment(request: dict):
             "sentiment_score": sentiment_score,
             "confidence_score": 0.85,
             "text": text,
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     except HTTPException:
         raise
@@ -172,7 +172,7 @@ async def get_customer_segments():
             "success": True,
             "segments": segments,
             "total_segments": len(segments),
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     except Exception as e:
         logger.error(f"Error getting customer segments: {e}")
@@ -186,7 +186,7 @@ async def get_analytics_dashboard():
         return {
             "success": True,
             "data": MOCK_DASHBOARD_DATA,
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     except Exception as e:
         logger.error(f"Error getting analytics data: {e}")
@@ -202,7 +202,7 @@ async def global_exception_handler(request, exc):
         content={
             "error": "Internal server error",
             "message": "An unexpected error occurred",
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat()
         }
     )
 

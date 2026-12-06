@@ -5,7 +5,7 @@ from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 import logging
 import structlog
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.core.config import settings
 from app.core.database import init_db, close_db
@@ -128,7 +128,7 @@ async def global_exception_handler(request: Request, exc: Exception):
         content={
             "error": "Internal server error",
             "message": "An unexpected error occurred",
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
             "path": request.url.path
         }
     )
@@ -140,7 +140,7 @@ async def health_check():
     """Health check endpoint for monitoring and load balancers"""
     return {
         "status": "healthy",
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(UTC).replace(tzinfo=None).isoformat(),
         "service": "GameEdge Intelligence API",
         "version": "1.0.0"
     }
