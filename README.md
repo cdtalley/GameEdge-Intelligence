@@ -2,7 +2,7 @@
 
 Sentiment analysis and customer segmentation for sports betting and fantasy sports operators: a BERT-based sentiment engine with a classical ML fallback, RFM segmentation and churn prediction, served by a FastAPI backend and a Next.js dashboard.
 
-## 🚀 Features
+## Features
 
 - **Sentiment Analysis Engine**: Multi-model approach with BERT-based transformers and traditional ML fallback
 - **Customer Segmentation System**: RFM analysis, clustering algorithms, churn prediction
@@ -11,7 +11,7 @@ Sentiment analysis and customer segmentation for sports betting and fantasy spor
 - **Modern UI/UX**: Dark theme with sports betting aesthetic, responsive design
 - **Deployment**: Docker containers and environment-based configuration
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, Shadcn/ui
 - **Backend**: Python FastAPI with async capabilities
@@ -21,7 +21,7 @@ Sentiment analysis and customer segmentation for sports betting and fantasy spor
 - **Real-time**: WebSockets for live updates
 - **Deployment**: Docker containers, environment configs
 
-## 📊 Dataset Scale
+## Dataset Scale
 
 - **1.6 million pre-labeled tweets** for sentiment analysis training
 - **525k+ real transaction records** for customer behavior modeling
@@ -30,7 +30,7 @@ Sentiment analysis and customer segmentation for sports betting and fantasy spor
 - **100k+ simulated betting transactions** across multiple sports
 - **25k+ generated customer reviews** and feedback texts
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.9+
@@ -95,7 +95,7 @@ uvicorn main:app --reload
 npm run dev
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 gameedge-intelligence/
@@ -123,7 +123,7 @@ gameedge-intelligence/
 └── docs/                    # Documentation
 ```
 
-## 🔧 Development
+## Development
 
 ### Backend Development
 - FastAPI with automatic API documentation
@@ -144,7 +144,7 @@ gameedge-intelligence/
 - Real-time inference API
 - Performance monitoring and drift detection
 
-## 📈 API Endpoints
+## API Endpoints
 
 ### Core APIs
 - `POST /api/v1/sentiment/analyze` - Analyze text sentiment
@@ -163,7 +163,7 @@ gameedge-intelligence/
 ### Real-time Features
 - `WebSocket /ws/live-sentiment` - Real-time sentiment feed
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Backend tests
@@ -175,7 +175,7 @@ cd frontend
 npm run test
 ```
 
-## 🚀 Deployment
+## Deployment
 
 ### Docker Production Build
 ```bash
@@ -188,15 +188,12 @@ docker-compose -f docker-compose.prod.yml up -d
 - `ML_MODEL_PATH` - Path to trained ML models
 - `REDIS_URL` - Redis connection for caching
 
-## 📚 Documentation
+## Documentation
 
-- [API Documentation](./docs/api.md)
+- [Project Overview](./docs/PROJECT_OVERVIEW.md)
 - [Data Pipeline Guide](./docs/DATA_PIPELINE.md)
-- [ML Pipeline Guide](./docs/ml-pipeline.md)
-- [Deployment Guide](./docs/deployment.md)
-- [Contributing Guidelines](./docs/contributing.md)
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
@@ -204,11 +201,11 @@ docker-compose -f docker-compose.prod.yml up -d
 4. Add tests
 5. Submit a pull request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🆘 Support
+## Support
 
 For support and questions:
 - Create an issue in the repository
