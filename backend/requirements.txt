@@ -28,7 +28,7 @@ pydantic-settings==2.1.0
 # Caching and async
 redis==5.0.1
 aioredis==2.0.1
-celery==5.3.4
+celery==5.7.0
 
 # HTTP client
 httpx==0.25.2
