@@ -1,15 +1,15 @@
 # GameEdge Intelligence - Sports Betting Analytics Platform
 
-A comprehensive sentiment analysis and customer segmentation platform for sports betting and fantasy sports, built with enterprise-grade architecture and advanced ML capabilities.
+Sentiment analysis and customer segmentation for sports betting and fantasy sports operators: a BERT-based sentiment engine with a classical ML fallback, RFM segmentation and churn prediction, served by a FastAPI backend and a Next.js dashboard.
 
 ## 🚀 Features
 
 - **Sentiment Analysis Engine**: Multi-model approach with BERT-based transformers and traditional ML fallback
 - **Customer Segmentation System**: RFM analysis, clustering algorithms, churn prediction
 - **Real-time Analytics**: Live sentiment monitoring and customer behavior tracking
-- **Advanced ML Pipeline**: Automated training, feature engineering, and model monitoring
+- **ML pipeline**: Automated training, feature engineering, and model monitoring
 - **Modern UI/UX**: Dark theme with sports betting aesthetic, responsive design
-- **Production Ready**: Docker containers, environment configs, CI/CD ready
+- **Deployment**: Docker containers and environment-based configuration
 
 ## 🛠️ Tech Stack
 
@@ -40,8 +40,8 @@ A comprehensive sentiment analysis and customer segmentation platform for sports
 
 ### 1. Clone and Setup
 ```bash
-git clone <repository-url>
-cd gameedge-intelligence
+git clone https://github.com/cdtalley/GameEdge-Intelligence.git
+cd GameEdge-Intelligence
 ```
 
 ### 2. Backend Setup
@@ -129,7 +129,7 @@ gameedge-intelligence/
 - FastAPI with automatic API documentation
 - SQLAlchemy ORM with PostgreSQL
 - Async processing for ML operations
-- Comprehensive testing with pytest
+- pytest test suite
 
 ### Frontend Development
 - Next.js 14 with App Router
