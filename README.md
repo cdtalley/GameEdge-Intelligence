@@ -1,5 +1,28 @@
 # GameEdge Intelligence - Sports Betting Analytics Platform
 
+## In plain language
+
+This is a sports-betting analytics layout: sentiment, customer segments, and a small API. The CV describes it as Drake Talley's project. The automated test checks that settings load from the environment. It does not score a betting model.
+
+Who it is for: reviewers of that project structure.
+
+How it works:
+
+1. Settings come from environment variables.
+2. A backend would score sentiment and segments.
+3. A web client would show the result.
+
+Quickstart:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pytest pydantic pydantic-settings
+pytest tests/test_settings.py -q
+```
+
+Limits: no sportsbook data is included. Sentiment weights are not a published accuracy.
+
+
 Sentiment analysis and customer segmentation for sports betting and fantasy sports operators: a BERT-based sentiment engine with a classical ML fallback, RFM segmentation and churn prediction, served by a FastAPI backend and a Next.js dashboard.
 
 ## Features
