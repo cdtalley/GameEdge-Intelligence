@@ -1,57 +1,35 @@
 # GameEdge Intelligence - Sports Betting Analytics Platform
 
-## In plain language
-
-This is a sports-betting analytics layout: sentiment, customer segments, and a small API. The CV describes it as Drake Talley's project. The automated test checks that settings load from the environment. It does not score a betting model.
-
-Who it is for: reviewers of that project structure.
-
-How it works:
-
-1. Settings come from environment variables.
-2. A backend would score sentiment and segments.
-3. A web client would show the result.
-
-Quickstart:
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install pytest pydantic pydantic-settings
-pytest tests/test_settings.py -q
-```
-
-Limits: no sportsbook data is included. Sentiment weights are not a published accuracy.
-
-
-Sentiment analysis and customer segmentation for sports betting and fantasy sports operators: a BERT-based sentiment engine with a classical ML fallback, RFM segmentation and churn prediction, served by a FastAPI backend and a Next.js dashboard.
+GameEdge Intelligence is a sports betting analytics platform that turns customer feedback and betting activity into sentiment scores, RFM segments, and churn risk signals operators can act on. A BERT-based sentiment engine (with a classical ML fallback) and a customer segmentation pipeline feed a FastAPI backend; a Next.js dashboard surfaces the results for monitoring and exploration. Configuration loads from environment variables; datasets are pulled or synthesized through the data pipeline rather than shipped in the repo.
 
 ## Features
 
 - **Sentiment Analysis Engine**: Multi-model approach with BERT-based transformers and traditional ML fallback
 - **Customer Segmentation System**: RFM analysis, clustering algorithms, churn prediction
-- **Real-time Analytics**: Live sentiment monitoring and customer behavior tracking
-- **ML pipeline**: Automated training, feature engineering, and model monitoring
+- **Analytics Dashboard**: Sentiment trends, customer behavior, and business metrics via the API
+- **ML pipeline**: Training hooks, feature engineering, and model status endpoints
 - **Modern UI/UX**: Dark theme with sports betting aesthetic, responsive design
-- **Deployment**: Docker containers and environment-based configuration
+- **Deployment**: Docker Compose services and environment-based configuration
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, Shadcn/ui
+- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, Radix UI primitives
 - **Backend**: Python FastAPI with async capabilities
 - **ML/Data**: scikit-learn, transformers (Hugging Face), pandas, numpy
 - **Database**: PostgreSQL with SQLAlchemy ORM
-- **Visualization**: Recharts, D3.js for advanced charts
-- **Real-time**: WebSockets for live updates
+- **Visualization**: Recharts, D3.js
+- **Caching**: Redis (via Docker Compose)
 - **Deployment**: Docker containers, environment configs
 
-## Dataset Scale
+## Dataset Sources
 
-- **1.6 million pre-labeled tweets** for sentiment analysis training
-- **525k+ real transaction records** for customer behavior modeling
-- **500k+ sports matches** with comprehensive odds data
-- **50k+ synthetic customer profiles** with realistic demographics
-- **100k+ simulated betting transactions** across multiple sports
-- **25k+ generated customer reviews** and feedback texts
+External datasets the data pipeline can download and transform (not bundled in this repository):
+
+- **Sentiment140** (~1.6M pre-labeled tweets) for sentiment training
+- **Online Retail II UCI** (~525k transaction records) for customer behavior modeling
+- **Beat The Bookie football odds** (~500k sports matches) for odds-oriented transforms
+
+Synthetic records can also be generated locally for development (default CLI path uses a configurable user count).
 
 ## Quick Start
 
@@ -59,7 +37,7 @@ Sentiment analysis and customer segmentation for sports betting and fantasy spor
 - Python 3.9+
 - Node.js 18+
 - Docker and Docker Compose
-- PostgreSQL
+- PostgreSQL (or use the Compose `postgres` service)
 
 ### 1. Clone and Setup
 ```bash
@@ -90,8 +68,8 @@ docker-compose up -d postgres
 ### 5. Environment Configuration
 ```bash
 # Copy and configure environment files
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
+cp backend/env.example backend/.env
+cp frontend/env.example frontend/.env
 ```
 
 ### 6. Data Pipeline Setup (Optional)
@@ -127,21 +105,20 @@ gameedge-intelligence/
 │   │   ├── api/            # API endpoints
 │   │   ├── core/           # Core configuration
 │   │   ├── models/         # Database models
-│   │   ├── services/       # Business logic
 │   │   └── ml/             # ML models and pipelines
 │   ├── requirements.txt
 │   └── main.py
 ├── frontend/                # Next.js frontend
-│   ├── app/                # App Router pages
-│   ├── components/         # Reusable components
-│   ├── lib/                # Utilities and helpers
+│   ├── app/                # App Router pages and components
 │   └── package.json
 ├── docker-compose.yml       # Development environment
+├── quick-start.sh           # Environment setup helper
+├── stop-services.sh         # Service shutdown helper
 ├── scripts/                 # Management scripts
 │   ├── manage_data_pipeline.py  # Data pipeline CLI
 │   ├── test_data_pipeline.py    # Pipeline testing
-│   ├── quick-start.sh           # Environment setup
-│   └── stop-services.sh         # Service management
+│   └── demo_data_pipeline.py    # Pipeline demo
+├── tests/                   # Settings / CI tests
 ├── .github/                 # CI/CD workflows
 └── docs/                    # Documentation
 ```
@@ -152,57 +129,53 @@ gameedge-intelligence/
 - FastAPI with automatic API documentation
 - SQLAlchemy ORM with PostgreSQL
 - Async processing for ML operations
-- pytest test suite
+- pytest test suite (`tests/test_settings.py` covered in CI)
 
 ### Frontend Development
 - Next.js 14 with App Router
 - TypeScript for type safety
 - Tailwind CSS for styling
-- Shadcn/ui components
-- Real-time updates with WebSockets
+- Radix UI primitives for accessible controls
 
 ### ML Pipeline
-- Automated data preprocessing
-- Model training and validation
-- Real-time inference API
-- Performance monitoring and drift detection
+- Data preprocessing via the data pipeline modules
+- Model training and validation hooks in `backend/app/ml`
+- Inference through the sentiment and customer APIs
 
 ## API Endpoints
 
 ### Core APIs
 - `POST /api/v1/sentiment/analyze` - Analyze text sentiment
 - `GET /api/v1/customers/segments` - Get customer segments
-- `POST /api/v1/customers/segment` - Create new segment
+- `POST /api/v1/customers/segments` - Create a new segment
+- `GET /api/v1/customers/churn/predictions` - Churn predictions
 - `GET /api/v1/analytics/dashboard` - Dashboard metrics
-- `GET /api/v1/predictions/churn` - Churn predictions
 
 ### Data Pipeline APIs
-- `GET /api/v1/data-pipeline/status` - Check pipeline status
+- `GET /api/v1/data-pipeline/pipeline/status` - Check pipeline status
 - `POST /api/v1/data-pipeline/pipeline/run` - Run full data pipeline
 - `POST /api/v1/data-pipeline/pipeline/synthetic` - Generate synthetic data
 - `POST /api/v1/data-pipeline/pipeline/transform/{dataset}` - Transform specific dataset
 - `GET /api/v1/data-pipeline/pipeline/info` - Get pipeline information
 
-### Real-time Features
-- `WebSocket /ws/live-sentiment` - Real-time sentiment feed
+Interactive docs are available at `/docs` when the API is running.
 
 ## Testing
 
 ```bash
-# Backend tests
+# Settings / config tests (matches CI)
+python -m pytest tests/test_settings.py -q
+
+# Broader backend suite (when additional tests are present)
 cd backend
 pytest
-
-# Frontend tests
-cd frontend
-npm run test
 ```
 
 ## Deployment
 
-### Docker Production Build
+### Docker Compose
 ```bash
-docker-compose -f docker-compose.prod.yml up -d
+docker-compose up -d
 ```
 
 ### Environment Variables
@@ -232,9 +205,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 For support and questions:
 - Create an issue in the repository
-- Check the documentation
-- Review the troubleshooting guide
+- Check the documentation under `docs/`
 
 ---
 
-**GameEdge Intelligence** - Transforming sports betting through AI-powered analytics and customer intelligence.
+**GameEdge Intelligence** — sports betting analytics via sentiment analysis and customer intelligence.

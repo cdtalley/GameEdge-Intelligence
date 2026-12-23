@@ -34,22 +34,13 @@ export const metadata: Metadata = {
     description: 'Advanced sentiment analysis and customer segmentation platform for sports betting and fantasy sports with enterprise-grade ML capabilities.',
     url: '/',
     siteName: 'GameEdge Intelligence',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'GameEdge Intelligence Dashboard',
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'GameEdge Intelligence - Sports Betting Analytics Platform',
     description: 'Advanced sentiment analysis and customer segmentation platform for sports betting and fantasy sports with enterprise-grade ML capabilities.',
-    images: ['/og-image.jpg'],
   },
   robots: {
     index: true,
@@ -62,9 +53,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
 }
 
 export default function RootLayout({
@@ -75,11 +63,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#0ea5e9" />
         <meta name="msapplication-TileColor" content="#0ea5e9" />
       </head>
