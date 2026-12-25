@@ -16,8 +16,8 @@
          │                       │                       │
          ▼                       ▼                       ▼
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   Real-time     │    │   ML Pipeline   │    │   Redis Cache   │
-│   (WebSockets)  │    │   (scikit-learn)│    │   (Session/Cache)│
+│   Dashboard     │    │   ML Pipeline   │    │   Redis Cache   │
+│   (Next.js)     │    │   (scikit-learn)│    │   (Session/Cache)│
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
@@ -38,7 +38,7 @@
 - **Caching**: Redis
 - **Authentication**: JWT tokens
 - **API Documentation**: Automatic OpenAPI/Swagger
-- **Async Processing**: Background tasks with Celery
+- **Async Processing**: FastAPI async endpoints and background tasks
 
 #### Machine Learning
 - **Sentiment Analysis**: BERT-based transformers + traditional ML fallback
@@ -48,9 +48,8 @@
 
 #### Infrastructure
 - **Containerization**: Docker + Docker Compose
-- **Monitoring**: Prometheus + Grafana
-- **CI/CD**: GitHub Actions ready
-- **Deployment**: Production-ready with health checks
+- **CI/CD**: GitHub Actions (settings/config tests)
+- **Deployment**: Docker Compose with health checks
 
 ## 🚀 Core Features
 
@@ -134,18 +133,10 @@ export default function DashboardPage() {
 
 ### Data Integration Strategy
 ```python
-# Synthetic customer database generation
-def generate_synthetic_customers():
+# Synthetic customer database generation (see DataPipeline.generate_synthetic_data)
+def generate_synthetic_customers(num_users: int = 1000):
     # Transform retail patterns → sports betting behavior
-    # Generate 50K+ realistic customer profiles
-    # Create 100K+ simulated betting transactions
-    # Generate 25K+ customer reviews and feedback
-
-# Real-time data simulation
-def simulate_live_data():
-    # Live sentiment feed (Twitter API structure)
-    # Mock betting events based on sports schedules
-    # Customer interaction simulation (1K+ daily events)
+    # Create user, bet, and interaction records for local development
 ```
 
 ## 🔧 Technical Implementation Details
@@ -215,27 +206,20 @@ docker-compose up -d postgres redis
 
 ### Docker Deployment
 ```bash
-# Development environment
+# Development environment (API, frontend, Postgres, Redis)
 docker-compose up -d
-
-# Production build
-docker-compose -f docker-compose.prod.yml up -d
-
-# ML training service
-docker-compose --profile training up -d
 ```
 
 ### Environment Configuration
 ```bash
-# Backend (.env)
+# Backend (.env) — copy from backend/env.example
 DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/gameedge_db
 REDIS_URL=redis://localhost:6379
 ML_MODEL_PATH=./models
 SENTIMENT_MODEL_NAME=cardiffnlp/twitter-roberta-base-sentiment-latest
 
-# Frontend (.env)
+# Frontend (.env) — copy from frontend/env.example
 NEXT_PUBLIC_API_URL=http://localhost:8000
-NEXT_PUBLIC_WS_URL=ws://localhost:8000
 ```
 
 ## 📈 Performance & Scalability
@@ -247,10 +231,9 @@ NEXT_PUBLIC_WS_URL=ws://localhost:8000
 - **Frontend Optimization**: Code splitting, lazy loading, virtual scrolling
 
 ### Monitoring & Observability
-- **Health Checks**: Application and service health monitoring
-- **Metrics Collection**: Prometheus metrics for performance tracking
-- **Logging**: Structured logging with correlation IDs
-- **Error Tracking**: Comprehensive error handling and reporting
+- **Health Checks**: `/health` endpoint for load balancers and Compose
+- **Logging**: Structured logging via structlog
+- **Error Tracking**: Global exception handling on the API
 
 ## 🔒 Security & Compliance
 
@@ -302,18 +285,17 @@ npm run test:coverage
 ## 🎯 Competitive Advantages
 
 ### Technical Differentiation
-1. **Enterprise Scale**: 2M+ data points across multiple datasets
-2. **Production Ready**: Docker containers, monitoring, health checks
-3. **Advanced ML**: Multi-model approach with fallback systems
-4. **Real-time Capabilities**: WebSocket integration for live updates
-5. **Sports Betting Focus**: Domain-specific language processing
+1. **Dataset pipeline**: Ingests named Kaggle sources (Sentiment140, Online Retail II, football odds)
+2. **Containerized stack**: Docker Compose for API, frontend, Postgres, and Redis
+3. **Advanced ML**: Multi-model sentiment with classical ML fallback; RFM + clustering + churn
+4. **Operator dashboard**: Next.js UI over FastAPI analytics endpoints
+5. **Sports Betting Focus**: Domain-specific language and aspect vocabulary
 
 ### Business Value
-1. **Customer Intelligence**: Advanced segmentation and churn prediction
-2. **Sentiment Analysis**: Real-time customer satisfaction monitoring
-3. **Performance Analytics**: Comprehensive business intelligence
-4. **Risk Assessment**: Problem gambling pattern detection
-5. **Personalization**: AI-driven customer recommendations
+1. **Customer Intelligence**: Segmentation and churn prediction endpoints
+2. **Sentiment Analysis**: Text scoring for feedback and social-style content
+3. **Performance Analytics**: Dashboard and revenue/behavior API routes
+4. **Personalization**: Recommendation endpoint for segmented users
 
 ## 🚀 Future Roadmap
 

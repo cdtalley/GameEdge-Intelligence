@@ -1,0 +1,2 @@
+-- Optional Postgres bootstrap for docker-compose.
+-- Application tables are created by SQLAlchemy on API startup (see app.core.database).
